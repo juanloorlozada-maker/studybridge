@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBridge | Student Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">SB</div>
+      <div>
+        <strong>StudyBridge</strong>
+        <small>Student workspace</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-section="dashboard">
+        🏠 Dashboard
+      </button>
+
+      <button class="nav-btn" data-section="tasks">
+        ✓ Tasks
+      </button>
+
+      <button class="nav-btn" data-section="resources">
+        📚 Resources
+      </button>
+    </nav>
+
+    <div class="sidebar-note">
+      <strong>Study smarter.</strong>
+      <p>Keep your schoolwork organized in one place.</p>
+    </div>
+  </aside>
+
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT WORKSPACE</p>
+        <h1 id="page-title">Good afternoon 👋</h1>
+      </div>
+
+      <div class="date" id="today"></div>
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="section active">
+
+      <div class="hero">
+        <div>
+          <p class="eyebrow">YOUR WEEK AT A GLANCE</p>
+
+          <h2>
+            Make progress,<br>
+            one task at a time.
+          </h2>
+
+          <p>
+            Plan assignments, track deadlines,
+            and keep your study resources together.
+          </p>
+        </div>
+
+        <button class="primary" id="hero-add">
+          + Add task
+        </button>
+      </div>
+
+
+      <div class="stats">
+
+        <div class="stat">
+          <span>Open tasks</span>
+          <strong id="open-count">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Completed</span>
+          <strong id="done-count">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Due soon</span>
+          <strong id="soon-count">0</strong>
+        </div>
+
+        <div class="stat">
+          <span>Progress</span>
+          <strong id="progress">0%</strong>
+        </div>
+
+      </div>
+
+
+      <div class="grid">
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>Upcoming tasks</h3>
+
+            <button class="text-btn" data-go="tasks">
+              View all
+            </button>
+          </div>
+
+          <div id="upcoming"></div>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="card-head">
+            <h3>Quick study tips</h3>
+          </div>
+
+          <div class="tip">
+            <span>01</span>
+
+            <p>
+              Break large assignments into
+              smaller, specific actions.
+            </p>
+          </div>
+
+          <div class="tip">
+            <span>02</span>
+
+            <p>
+              Set a realistic study block
+              and take short breaks.
+            </p>
+          </div>
+
+          <div class="tip">
+            <span>03</span>
+
+            <p>
+              Review deadlines at the start
+              and end of each day.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- TASKS -->
+
+    <section id="tasks" class="section">
+
+      <div class="section-title">
+
+        <div>
+          <p class="eyebrow">ORGANIZATION</p>
+          <h2>My tasks</h2>
+        </div>
+
+        <button class="primary" id="add-task">
+          + Add task
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="filters">
+
+          <button class="filter active" data-filter="all">
+            All
+          </button>
+
+          <button class="filter" data-filter="open">
+            Open
+          </button>
+
+          <button class="filter" data-filter="done">
+            Completed
+          </button>
+
+        </div>
+
+        <div id="task-list"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESOURCES -->
+
+    <section id="resources" class="section">
+
+      <div class="section-title">
+
+        <div>
+          <p class="eyebrow">LEARNING HUB</p>
+          <h2>Study resources</h2>
+        </div>
+
+      </div>
+
+
+      <div class="resource-grid">
+
+        <div class="resource">
+          <span>01</span>
+
+          <h3>Study Planning</h3>
+
+          <p>
+            Use weekly goals and focused study
+            blocks to stay consistent.
+          </p>
+        </div>
+
+
+        <div class="resource">
+          <span>02</span>
+
+          <h3>Active Recall</h3>
+
+          <p>
+            Test yourself instead of only
+            rereading your notes.
+          </p>
+        </div>
+
+
+        <div class="resource">
+          <span>03</span>
+
+          <h3>Exam Review</h3>
+
+          <p>
+            Prioritize difficult topics and
+            practice under time limits.
+          </p>
+        </div>
+
+
+        <div class="resource">
+          <span>04</span>
+
+          <h3>Project Work</h3>
+
+          <p>
+            Turn large projects into milestones
+            with clear next actions.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ADD TASK WINDOW -->
+
+  <dialog id="task-dialog">
+
+    <form id="task-form">
+
+      <div class="dialog-head">
+
+        <div>
+          <p class="eyebrow">NEW TASK</p>
+          <h2>Add an assignment</h2>
+        </div>
+
+        <button type="button" class="close" id="close-dialog">
+          ×
+        </button>
+
+      </div>
+
+
+      <label>
+        Task name
+
+        <input
+          id="task-name"
+          type="text"
+          placeholder="e.g. Finish Economics IA"
+          required
+        >
+
+      </label>
+
+
+      <label>
+        Subject
+
+        <input
+          id="task-subject"
+          type="text"
+          placeholder="e.g. Economics"
+          required
+        >
+
+      </label>
+
+
+      <label>
+        Due date
+
+        <input
+          id="task-date"
+          type="date"
+          required
+        >
+
+      </label>
+
+
+      <div class="dialog-actions">
+
+        <button type="button" class="secondary" id="cancel-dialog">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary dark">
+          Save task
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
